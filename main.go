@@ -22,14 +22,16 @@ import (
 
 var version = "dev"
 
-const usage = `fanqie-dl — 番茄小说搜索与全本 TXT 下载
+const usage = `fanqie-dl — 番茄小说搜索、分类排行榜与全本 TXT 下载
 
 用法：
   fanqie-dl search [--json] [--offset N] [--timeout 20s] 关键词
+  fanqie-dl rank --category 分类 [--gender male|female] [--type read|new] [--limit 100] [--json]
+  fanqie-dl rank --list [--gender male|female] [--json]
   fanqie-dl download [-o 文件.txt] [--start N] [--end M] [--cache-dir 目录] [--interval 200ms] [--timeout 20s] 书籍ID或链接
   fanqie-dl --version
 
-选项写在关键词或书籍 ID 前。使用 search -h / download -h 查看选项。
+选项写在关键词或书籍 ID 前。使用 search -h / rank -h / download -h 查看选项。
 下载默认保存为 书籍ID.txt；重复运行会从章节缓存继续，不覆盖已有文件。
 `
 
@@ -56,6 +58,9 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) error {
 		}
 		_, err := fmt.Fprintln(stdout, "fanqie-dl", version)
 		return err
+	}
+	if args[0] == "rank" {
+		return runRank(ctx, args[1:], stdout, stderr)
 	}
 	if args[0] != "search" && args[0] != "download" {
 		return fmt.Errorf("unknown command %q; run fanqie-dl --help", args[0])
