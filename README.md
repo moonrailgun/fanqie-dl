@@ -56,3 +56,4 @@ bash scripts/release_test.sh && bash scripts/install_test.sh
 ## 许可证
 
 GPL-3.0-only，见 [LICENSE](LICENSE)。签名、协议及解密实现改编自 ch6vip 与 fqapp 贡献者的开源代码。
+榜单字体映射来源及许可见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

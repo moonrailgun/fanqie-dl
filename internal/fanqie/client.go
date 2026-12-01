@@ -48,10 +48,11 @@ type Content struct {
 type Client struct {
 	http                                         *http.Client
 	searchURL, directoryURL, contentURL, fullURL string
+	rankURL, rankCategoriesURL                   string
 }
 
 func NewClient(timeout time.Duration) *Client {
-	return &Client{http: &http.Client{Timeout: timeout}, searchURL: "https://api.fanqiesdk.com/api/novel/channel/homepage/search/search/v1/", directoryURL: "https://fanqienovel.com/api/reader/directory/detail", contentURL: "https://novel.snssdk.com/api/novel/book/reader/content/v1", fullURL: "https://novelfm-hl.snssdk.com/novelfm/playerapi/full/mget/v1/"}
+	return &Client{http: &http.Client{Timeout: timeout}, searchURL: "https://api.fanqiesdk.com/api/novel/channel/homepage/search/search/v1/", directoryURL: "https://fanqienovel.com/api/reader/directory/detail", contentURL: "https://novel.snssdk.com/api/novel/book/reader/content/v1", fullURL: "https://novelfm-hl.snssdk.com/novelfm/playerapi/full/mget/v1/", rankURL: "https://fanqienovel.com/api/rank/category/list", rankCategoriesURL: "https://fanqienovel.com/api/config/list"}
 }
 
 func (c *Client) get(ctx context.Context, base string, q url.Values, y string, dst any) (http.Header, error) {
